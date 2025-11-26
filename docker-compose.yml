@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+      args:
+        AUTH_SERVICE_PORT: ${AUTH_SERVICE_PORT:-6001}
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+    ports:
+      - "${AUTH_SERVICE_PORT:-6001}:${AUTH_SERVICE_PORT:-6001}"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:${AUTH_SERVICE_PORT:-6001}"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: .
+      dockerfile: services/user-service/Dockerfile
+      args:
+        USER_SERVICE_PORT: ${USER_SERVICE_PORT:-6005}
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+    ports:
+      - "${USER_SERVICE_PORT:-6005}:${USER_SERVICE_PORT:-6005}"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        FRONTEND_PORT: ${FRONTEND_PORT:-3000}
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+    ports:
+      - "${FRONTEND_PORT:-3000}:${FRONTEND_PORT:-3000}"
+    restart: unless-stopped
+
+networks:
+  default:
+    name: notehub
+

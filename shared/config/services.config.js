@@ -1,8 +1,11 @@
+const fs = require("fs");
 const path = require("path");
 const dotenv = require("dotenv");
 
 const envPath = path.resolve(__dirname, "../../.env");
-dotenv.config({ path: envPath });
+if (fs.existsSync(envPath)) {
+  dotenv.config({ path: envPath });
+}
 
 const fallbackPort = (value, fallback) => {
   const parsed = Number(value);
@@ -13,6 +16,10 @@ const SERVICES_CONFIG = {
   AUTH_SERVICE: {
     name: "auth-service",
     port: fallbackPort(process.env.AUTH_SERVICE_PORT, 6001),
+  },
+  USER_SERVICE: {
+    name: "user-service",
+    port: fallbackPort(process.env.USER_SERVICE_PORT, 6005),
   },
   NOTES_SERVICE: {
     name: "notes-service",
