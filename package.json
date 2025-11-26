@@ -6,6 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev:auth": "npm run dev --workspace=services/auth-service",
+    "dev:user": "npm run dev --workspace=services/user-service",
     "dev:notes": "npm run dev --workspace=services/notes-service",
     "dev:order": "npm run dev --workspace=services/order-service",
     "dev:frontend": "npm run dev --workspace=frontend",

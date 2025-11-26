@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.next
+.turbo
+dist
+build
+coverage
+.DS_Store
+*.local
+.env
+docker-compose.override.yml
+**/*.tsbuildinfo
+
